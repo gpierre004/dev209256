@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update>
+    <sys_documentation element="thesis" label="Thesis" language="en" table="x_1796514_wealth_0_watchlist">
+        <sys_documentation action="INSERT_OR_UPDATE">
+            <element>thesis</element>
+            <help/>
+            <hint/>
+            <label>Thesis</label>
+            <language>en</language>
+            <name>x_1796514_wealth_0_watchlist</name>
+            <plural/>
+            <sys_class_name>sys_documentation</sys_class_name>
+            <sys_created_by>guyb</sys_created_by>
+            <sys_created_on>2025-12-12 22:10:25</sys_created_on>
+            <sys_mod_count>3</sys_mod_count>
+            <sys_name>Thesis</sys_name>
+            <sys_package display_value="Wealth_Tracker_Portfolio" source="x_1796514_wealth_0">530aa915c371321073dd3adc0501319e</sys_package>
+            <sys_policy/>
+            <sys_scope display_value="Wealth_Tracker_Portfolio">530aa915c371321073dd3adc0501319e</sys_scope>
+            <sys_update_name>sys_documentation_x_1796514_wealth_0_watchlist_thesis_en</sys_update_name>
+            <sys_updated_by>guyb</sys_updated_by>
+            <sys_updated_on>2025-12-12 22:10:27</sys_updated_on>
+            <url/>
+            <url_target/>
+        </sys_documentation>
+    </sys_documentation>
+</record_update>

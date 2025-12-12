@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element db_object_id="736a6955c371321073dd3adc05013134" label="Wealth Track" max_length="40" name="x_1796514_wealth_0_wealth_track" type="collection">
+        <element display="true" label="Account Number" max_length="40" name="account_number" type="string"/>
+        <element label="Custodien" max_length="32" name="custodien" reference="sys_user" type="reference"/>
+        <element label="Total Value" max_length="38" name="total_value" type="decimal"/>
+        <element label="Inception Date" max_length="40" name="inception_date" type="string"/>
+        <element attributes="edge_encryption_enabled=true" default="javascript:global.getNextObjNumberPadded();" label="Number" max_length="40" name="number" type="string"/>
+        <element choice="3" label="Time Horizon" max_length="40" name="time_horizon" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Long" sequence="0" value="long"/>
+            </choice>
+        </element>
+        <element label="Active" max_length="40" name="active" type="boolean"/>
+        <element label="Owner Name" max_length="32" name="owner_name" reference="sys_user" type="reference"/>
+        <element label="Account Name" max_length="40" name="account_name" type="string"/>
+        <index name="index">
+            <element name="custodien"/>
+        </index>
+        <index name="index2">
+            <element name="owner_name"/>
+        </index>
+    </element>
+</database>

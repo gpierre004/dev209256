@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update>
+    <sys_choice action="INSERT_OR_UPDATE" field="thesis" table="x_1796514_wealth_0_watchlist" version="3">
+        <sys_choice_set action="INSERT_OR_UPDATE">
+            <element>thesis</element>
+            <name>x_1796514_wealth_0_watchlist</name>
+            <sys_class_name>sys_choice_set</sys_class_name>
+            <sys_created_by>guyb</sys_created_by>
+            <sys_created_on>2025-12-12 22:10:26</sys_created_on>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_name>thesis</sys_name>
+            <sys_package display_value="Wealth_Tracker_Portfolio" source="x_1796514_wealth_0">530aa915c371321073dd3adc0501319e</sys_package>
+            <sys_policy/>
+            <sys_scope display_value="Wealth_Tracker_Portfolio">530aa915c371321073dd3adc0501319e</sys_scope>
+            <sys_update_name>sys_choice_x_1796514_wealth_0_watchlist_thesis</sys_update_name>
+            <sys_updated_by>guyb</sys_updated_by>
+            <sys_updated_on>2025-12-12 22:10:26</sys_updated_on>
+        </sys_choice_set>
+        <sys_choice action="INSERT_OR_UPDATE">
+            <dependent_value/>
+            <element>thesis</element>
+            <hint/>
+            <inactive>false</inactive>
+            <label>Robotics</label>
+            <language>en</language>
+            <name>x_1796514_wealth_0_watchlist</name>
+            <sequence>0</sequence>
+            <synonyms/>
+            <sys_created_by>guyb</sys_created_by>
+            <sys_created_on>2025-12-12 22:10:26</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>guyb</sys_updated_by>
+            <sys_updated_on>2025-12-12 22:10:26</sys_updated_on>
+            <value>robotics</value>
+        </sys_choice>
+        <sys_choice action="INSERT_OR_UPDATE">
+            <dependent_value/>
+            <element>thesis</element>
+            <hint/>
+            <inactive>false</inactive>
+            <label>Dividend Yield</label>
+            <language>en</language>
+            <name>x_1796514_wealth_0_watchlist</name>
+            <sequence>1</sequence>
+            <synonyms/>
+            <sys_created_by>guyb</sys_created_by>
+            <sys_created_on>2025-12-12 22:10:26</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>guyb</sys_updated_by>
+            <sys_updated_on>2025-12-12 22:10:26</sys_updated_on>
+            <value>dividend_yield</value>
+        </sys_choice>
+        <sys_choice action="INSERT_OR_UPDATE">
+            <dependent_value/>
+            <element>thesis</element>
+            <hint/>
+            <inactive>false</inactive>
+            <label>Volitility (Beta)</label>
+            <language>en</language>
+            <name>x_1796514_wealth_0_watchlist</name>
+            <sequence>2</sequence>
+            <synonyms/>
+            <sys_created_by>guyb</sys_created_by>
+            <sys_created_on>2025-12-12 22:10:26</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>guyb</sys_updated_by>
+            <sys_updated_on>2025-12-12 22:10:26</sys_updated_on>
+            <value>volitility_beta</value>
+        </sys_choice>
+    </sys_choice>
+</record_update>
