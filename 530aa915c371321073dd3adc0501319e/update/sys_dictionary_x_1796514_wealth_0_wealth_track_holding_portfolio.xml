@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?><record_update>
-    <sys_dictionary action="INSERT_OR_UPDATE" element="recommended_account" table="x_1796514_wealth_0_watchlist">
+    <sys_dictionary action="INSERT_OR_UPDATE" element="portfolio" table="x_1796514_wealth_0_wealth_track_holding">
         <active>true</active>
         <array>false</array>
-        <attributes/>
+        <attributes>encode_utf8=false</attributes>
         <audit>false</audit>
         <calculation/>
         <choice>0</choice>
         <choice_field/>
         <choice_table/>
-        <column_label>Recommended Account</column_label>
+        <column_label>Portfolio</column_label>
         <comments/>
         <create_roles/>
         <default_value/>
@@ -21,21 +21,21 @@
         <dynamic_creation_script/>
         <dynamic_default_value/>
         <dynamic_ref_qual/>
-        <element>recommended_account</element>
+        <element>portfolio</element>
         <element_reference>false</element_reference>
         <foreign_database/>
         <formula/>
         <function_definition/>
         <function_field>false</function_field>
-        <internal_type display_value="String">string</internal_type>
+        <internal_type display_value="Reference">reference</internal_type>
         <mandatory>false</mandatory>
-        <max_length>40</max_length>
-        <name>x_1796514_wealth_0_watchlist</name>
+        <max_length>32</max_length>
+        <name>x_1796514_wealth_0_wealth_track_holding</name>
         <next_element/>
         <primary>false</primary>
         <read_only>false</read_only>
         <read_roles/>
-        <reference/>
+        <reference display_value="" name="x_1796514_wealth_0_wealth_track">x_1796514_wealth_0_wealth_track</reference>
         <reference_cascade_rule/>
         <reference_floats>false</reference_floats>
         <reference_key/>
@@ -46,24 +46,25 @@
         <staged>false</staged>
         <sys_class_name>sys_dictionary</sys_class_name>
         <sys_created_by>guyb</sys_created_by>
-        <sys_created_on>2025-12-13 15:20:00</sys_created_on>
-        <sys_id>reca7890rstu1234vwxy5678zabc9012</sys_id>
-        <sys_mod_count>0</sys_mod_count>
-        <sys_name>Recommended Account</sys_name>
+        <sys_created_on>2025-12-13 12:15:41</sys_created_on>
+        <sys_id>a3e0b0a1c3fd721073dd3adc05013132</sys_id>
+        <sys_name>Portfolio</sys_name>
         <sys_package display_value="Wealth_Tracker_Portfolio" source="x_1796514_wealth_0">530aa915c371321073dd3adc0501319e</sys_package>
         <sys_policy/>
         <sys_scope display_value="Wealth_Tracker_Portfolio">530aa915c371321073dd3adc0501319e</sys_scope>
-        <sys_update_name>sys_dictionary_reca7890rstu1234vwxy5678zabc9012</sys_update_name>
+        <sys_update_name>sys_dictionary_x_1796514_wealth_0_wealth_track_holding_portfolio</sys_update_name>
         <sys_updated_by>guyb</sys_updated_by>
-        <sys_updated_on>2025-12-13 15:20:00</sys_updated_on>
-        <table>x_1796514_wealth_0_watchlist</table>
+        <sys_updated_on>2025-12-13 12:15:41</sys_updated_on>
+        <table_reference>false</table_reference>
         <text_index>false</text_index>
         <unique>false</unique>
+        <use_dependent_field>false</use_dependent_field>
         <use_dynamic_default>false</use_dynamic_default>
         <use_reference_qualifier>simple</use_reference_qualifier>
         <virtual>false</virtual>
+        <virtual_type>script</virtual_type>
         <widget/>
         <write_roles/>
+        <xml_view>false</xml_view>
     </sys_dictionary>
-</record_update></content>
-<parameter name="filePath">/Users/dad/Library/CloudStorage/GoogleDrive-gpierre004@gmail.com/My Drive/Code/dev209256/530aa915c371321073dd3adc0501319e/update/sys_dictionary_x_1796514_wealth_0_watchlist_recommended_account.xml
+</record_update>
