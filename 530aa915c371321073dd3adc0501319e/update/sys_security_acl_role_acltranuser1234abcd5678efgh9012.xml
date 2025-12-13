@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<record_update table="sys_security_acl_role">
+    <sys_security_acl_role action="INSERT_OR_UPDATE">
+        <sys_class_name>sys_security_acl_role</sys_class_name>
+        <sys_created_by>guyb</sys_created_by>
+        <sys_created_on>2025-12-13 17:20:00</sys_created_on>
+        <sys_id>aclroltranuser1234abcd5678efgh9012</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>x_1796514_wealth_0_wealth_transaction.x_1796514_wealth_0.user</sys_name>
+        <sys_package display_value="Wealth_Tracker_Portfolio" source="x_1796514_wealth_0">530aa915c371321073dd3adc0501319e</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Wealth_Tracker_Portfolio">530aa915c371321073dd3adc0501319e</sys_scope>
+        <sys_security_acl display_value="x_1796514_wealth_0_wealth_transaction">acltran1234abcd5678efgh9012abcd12</sys_security_acl>
+        <sys_update_name>sys_security_acl_role_acltranuser1234abcd5678efgh9012</sys_update_name>
+        <sys_updated_by>guyb</sys_updated_by>
+        <sys_updated_on>2025-12-13 17:20:00</sys_updated_on>
+        <sys_user_role display_value="x_1796514_wealth_0.user" name="x_1796514_wealth_0.user">d70aa915c371321073dd3adc050131d5</sys_user_role>
+    </sys_security_acl_role>
+</record_update>

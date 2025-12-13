@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<record_update>
+    <sys_ui_list parent="" relationship="" sys_domain="global" table="x_1796514_wealth_0_wealth_transaction" version="2" view="">
+        <sys_ui_list_element action="INSERT_OR_UPDATE">
+            <average_value>false</average_value>
+            <element>transaction_date</element>
+            <list_id display_value="x_1796514_wealth_0_wealth_transaction" element="NULL" name="x_1796514_wealth_0_wealth_transaction" parent="NULL" relationship="NULL" sys_domain="global" view="Default view">listtran1234abcd5678efgh9012abcd56</list_id>
+            <max_value>false</max_value>
+            <min_value>false</min_value>
+            <position>0</position>
+            <sum>false</sum>
+            <sys_created_by>guyb</sys_created_by>
+            <sys_created_on>2025-12-13 17:20:00</sys_created_on>
+            <sys_id>a1b2c3d4e5f612341234567890abcdef</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>guyb</sys_updated_by>
+            <sys_updated_on>2025-12-13 17:20:00</sys_updated_on>
+        </sys_ui_list_element>
+        <sys_ui_list_element action="INSERT_OR_UPDATE">
+            <average_value>false</average_value>
+            <element>type</element>
+            <list_id display_value="x_1796514_wealth_0_wealth_transaction" element="NULL" name="x_1796514_wealth_0_wealth_transaction" parent="NULL" relationship="NULL" sys_domain="global" view="Default view">listtran1234abcd5678efgh9012abcd56</list_id>
+            <max_value>false</max_value>
+            <min_value>false</min_value>
+            <position>1</position>
+            <sum>false</sum>
+            <sys_created_by>guyb</sys_created_by>
+            <sys_created_on>2025-12-13 17:20:00</sys_created_on>
+            <sys_id>a2b2c3d4e5f612341234567890abcdff</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>guyb</sys_updated_by>
+            <sys_updated_on>2025-12-13 17:20:00</sys_updated_on>
+        </sys_ui_list_element>
+        <sys_ui_list_element action="INSERT_OR_UPDATE">
+            <average_value>false</average_value>
+            <element>ticker</element>
+            <list_id display_value="x_1796514_wealth_0_wealth_transaction" element="NULL" name="x_1796514_wealth_0_wealth_transaction" parent="NULL" relationship="NULL" sys_domain="global" view="Default view">listtran1234abcd5678efgh9012abcd56</list_id>
+            <max_value>false</max_value>
+            <min_value>false</min_value>
+            <position>2</position>
+            <sum>false</sum>
+            <sys_created_by>guyb</sys_created_by>
+            <sys_created_on>2025-12-13 17:20:00</sys_created_on>
+            <sys_id>a3b2c3d4e5f612341234567890abcdfe</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>guyb</sys_updated_by>
+            <sys_updated_on>2025-12-13 17:20:00</sys_updated_on>
+        </sys_ui_list_element>
+        <sys_ui_list_element action="INSERT_OR_UPDATE">
+            <average_value>false</average_value>
+            <element>quantity</element>
+            <list_id display_value="x_1796514_wealth_0_wealth_transaction" element="NULL" name="x_1796514_wealth_0_wealth_transaction" parent="NULL" relationship="NULL" sys_domain="global" view="Default view">listtran1234abcd5678efgh9012abcd56</list_id>
+            <max_value>false</max_value>
+            <min_value>false</min_value>
+            <position>3</position>
+            <sum>false</sum>
+            <sys_created_by>guyb</sys_created_by>
+            <sys_created_on>2025-12-13 17:20:00</sys_created_on>
+            <sys_id>a4b2c3d4e5f612341234567890abcdfd</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>guyb</sys_updated_by>
+            <sys_updated_on>2025-12-13 17:20:00</sys_updated_on>
+        </sys_ui_list_element>
+        <sys_ui_list_element action="INSERT_OR_UPDATE">
+            <average_value>false</average_value>
+            <element>purchase_price</element>
+            <list_id display_value="x_1796514_wealth_0_wealth_transaction" element="NULL" name="x_1796514_wealth_0_wealth_transaction" parent="NULL" relationship="NULL" sys_domain="global" view="Default view">listtran1234abcd5678efgh9012abcd56</list_id>
+            <max_value>false</max_value>
+            <min_value>false</min_value>
+            <position>4</position>
+            <sum>false</sum>
+            <sys_created_by>guyb</sys_created_by>
+            <sys_created_on>2025-12-13 17:20:00</sys_created_on>
+            <sys_id>a5b2c3d4e5f612341234567890abcdfc</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>guyb</sys_updated_by>
+            <sys_updated_on>2025-12-13 17:20:00</sys_updated_on>
+        </sys_ui_list_element>
+        <sys_ui_list_element action="INSERT_OR_UPDATE">
+            <average_value>false</average_value>
+            <element>portfolio</element>
+            <list_id display_value="x_1796514_wealth_0_wealth_transaction" element="NULL" name="x_1796514_wealth_0_wealth_transaction" parent="NULL" relationship="NULL" sys_domain="global" view="Default view">listtran1234abcd5678efgh9012abcd56</list_id>
+            <max_value>false</max_value>
+            <min_value>false</min_value>
+            <position>5</position>
+            <sum>false</sum>
+            <sys_created_by>guyb</sys_created_by>
+            <sys_created_on>2025-12-13 17:20:00</sys_created_on>
+            <sys_id>a6b2c3d4e5f612341234567890abcdfb</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>guyb</sys_updated_by>
+            <sys_updated_on>2025-12-13 17:20:00</sys_updated_on>
+        </sys_ui_list_element>
+        <sys_ui_list_element action="INSERT_OR_UPDATE">
+            <average_value>false</average_value>
+            <element>number</element>
+            <list_id display_value="x_1796514_wealth_0_wealth_transaction" element="NULL" name="x_1796514_wealth_0_wealth_transaction" parent="NULL" relationship="NULL" sys_domain="global" view="Default view">listtran1234abcd5678efgh9012abcd56</list_id>
+            <max_value>false</max_value>
+            <min_value>false</min_value>
+            <position>6</position>
+            <sum>false</sum>
+            <sys_created_by>guyb</sys_created_by>
+            <sys_created_on>2025-12-13 17:20:00</sys_created_on>
+            <sys_id>a7b2c3d4e5f612341234567890abcdfa</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>guyb</sys_updated_by>
+            <sys_updated_on>2025-12-13 17:20:00</sys_updated_on>
+        </sys_ui_list_element>
+        <sys_ui_list action="INSERT_OR_UPDATE">
+            <average_value>false</average_value>
+            <element/>
+            <max_value>false</max_value>
+            <min_value>false</min_value>
+            <name>x_1796514_wealth_0_wealth_transaction</name>
+            <parent/>
+            <position/>
+            <relationship/>
+            <sum>false</sum>
+            <sys_class_name>sys_ui_list</sys_class_name>
+            <sys_created_by>guyb</sys_created_by>
+            <sys_created_on>2025-12-13 17:20:00</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_id>listtran1234abcd5678efgh9012abcd56</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_name>x_1796514_wealth_0_wealth_transaction</sys_name>
+            <sys_package display_value="Wealth_Tracker_Portfolio" source="x_1796514_wealth_0">530aa915c371321073dd3adc0501319e</sys_package>
+            <sys_policy/>
+            <sys_scope display_value="Wealth_Tracker_Portfolio">530aa915c371321073dd3adc0501319e</sys_scope>
+            <sys_update_name>sys_ui_list_x_1796514_wealth_0_wealth_transaction_null</sys_update_name>
+            <sys_updated_by>guyb</sys_updated_by>
+            <sys_updated_on>2025-12-13 17:20:00</sys_updated_on>
+            <sys_user/>
+            <view display_value="Default view" name="NULL">Default view</view>
+            <view_name/>
+        </sys_ui_list>
+    </sys_ui_list>
+</record_update>
