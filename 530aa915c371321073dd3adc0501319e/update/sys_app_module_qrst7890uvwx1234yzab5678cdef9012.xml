@@ -1,10 +1,12 @@
-<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_app_module">
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sys_app_module">
     <sys_app_module action="INSERT_OR_UPDATE">
         <active>true</active>
         <application display_value="Wealth Tracker">abcd1234efgh5678ijkl9012mnop3456</application>
+        <assessment/>
         <device_type/>
         <filter/>
         <hint/>
+        <homepage/>
         <image/>
         <link_type>LIST</link_type>
         <map_page/>
@@ -15,6 +17,7 @@
         <override_menu_roles>false</override_menu_roles>
         <query/>
         <report/>
+        <require_confirmation>false</require_confirmation>
         <roles/>
         <sys_class_name>sys_app_module</sys_class_name>
         <sys_created_by>guyb</sys_created_by>
@@ -36,6 +39,5 @@
         <uncancelable>false</uncancelable>
         <view_name/>
         <window_name/>
-        <table>x_1796514_wealth_0_security_list</table>
     </sys_app_module>
 </record_update>
