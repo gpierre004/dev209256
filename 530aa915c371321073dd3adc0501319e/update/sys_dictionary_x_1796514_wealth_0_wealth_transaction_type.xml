@@ -6,8 +6,8 @@
         <audit>false</audit>
         <calculation/>
         <choice>2</choice>
-        <choice_field>type</choice_field>
-        <choice_table>x_1796514_wealth_0_wealth_transaction</choice_table>
+        <choice_field/>
+        <choice_table/>
         <column_label>Type</column_label>
         <comments/>
         <create_roles/>
