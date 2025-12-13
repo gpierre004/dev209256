@@ -6,7 +6,19 @@
         <client>true</client>
         <client_script_v2><![CDATA[function onClick(list, parentTable) {
     if (!confirm('This will recalculate holdings and update transactions; continue?')) return false;
-    // Proceed to call server-side action. The list button triggers server script automatically.
+    // Attempt to call server-side action via list APIs
+    try {
+        if (typeof g_list != 'undefined') {
+            g_list.action('migrate_transaction_holdings');
+            return false;
+        }
+        if (typeof GlideList2 != 'undefined') {
+            var gl = new GlideList2(list);
+            gl.action('migrate_transaction_holdings');
+            return false;
+        }
+    } catch (e) {}
+    // Fallback - allow default action to run server-side
     return true;
 }]]></client_script_v2>
         <comments>Run migration to recalc holdings and populate holding reference on transactions</comments>
@@ -40,9 +52,9 @@ var pairs = whm.recalcAllAndPopulate();
 gs.addInfoMessage('Migrate Transaction Holdings: processed ' + pairs + ' ticker+portfolio pairs.');
 ]]></script>
         <show_insert>false</show_insert>
-        <show_multiple_update>false</show_multiple_update>
+        <show_multiple_update>true</show_multiple_update>
         <show_query>false</show_query>
-        <show_update>false</show_update>
+        <show_update>true</show_update>
         <sys_class_name>sys_ui_action</sys_class_name>
         <sys_created_by>guyb</sys_created_by>
         <sys_created_on>2025-12-13 18:06:00</sys_created_on>

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sys_ui_action">
     <sys_ui_action action="INSERT_OR_UPDATE">
         <action_name/>
-        <active>true</active>
+        <active>false</active>
         <client>true</client>
         <client_script_v2><![CDATA[function onClick(list, parentTable) {
     if (!confirm('This will recalculate holdings and update transactions; continue?')) return false;
@@ -10,8 +10,8 @@
 }]]></client_script_v2>
         <comments>Run migration to recalc holdings and populate holding reference on transactions</comments>
         <condition>gs.hasRole('admin')</condition>
-        <form_action>true</form_action>
-        <form_button>true</form_button>
+        <form_action>false</form_action>
+        <form_button>false</form_button>
         <form_button_v2>false</form_button_v2>
         <form_context_menu>false</form_context_menu>
         <form_link>false</form_link>
