@@ -10,7 +10,7 @@
         <map_page/>
         <mobile_title>Securities</mobile_title>
         <mobile_view_name>Mobile</mobile_view_name>
-        <name>Securities</name>
+        <name/>
         <order>400</order>
         <override_menu_roles>false</override_menu_roles>
         <query/>

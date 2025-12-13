@@ -10,7 +10,7 @@
         <map_page/>
         <mobile_title>Watchlist</mobile_title>
         <mobile_view_name>Mobile</mobile_view_name>
-        <name>Watchlist</name>
+        <name/>
         <order>500</order>
         <override_menu_roles>false</override_menu_roles>
         <query/>
