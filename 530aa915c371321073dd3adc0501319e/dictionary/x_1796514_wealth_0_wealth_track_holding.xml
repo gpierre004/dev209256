@@ -6,5 +6,6 @@
         <element label="Quantity" max_length="38" name="quantity" type="decimal"/>
         <element label="Current Price" max_length="38" name="current_price" type="decimal"/>
         <element label="Date Acquired" max_length="40" name="date_acquired" type="glide_date"/>
+        <element label="Portfolio" max_length="32" name="portfolio" reference="x_1796514_wealth_0_wealth_track" type="reference"/>
     </element>
 </database>

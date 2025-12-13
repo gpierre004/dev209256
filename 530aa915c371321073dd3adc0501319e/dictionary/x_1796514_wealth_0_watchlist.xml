@@ -2,13 +2,10 @@
     <element db_object_id="baddad5dc371321073dd3adc0501316a" label="Watchlist" max_length="40" name="x_1796514_wealth_0_watchlist" type="collection">
         <element label="Ticker" max_length="32" name="ticker" reference="x_1796514_wealth_0_security_list" type="reference"/>
         <element attributes="edge_encryption_enabled=true" default="javascript:global.getNextObjNumberPadded();" label="Number" max_length="40" name="number" type="string"/>
-        <element choice="3" label="Thesis" max_length="40" name="thesis" type="choice">
-            <choice>
-                <element inactive_on_update="false" label="Volitility (Beta)" sequence="2" value="volitility_beta"/>
-                <element inactive_on_update="false" label="Dividend Yield" sequence="1" value="dividend_yield"/>
-                <element inactive_on_update="false" label="Robotics" sequence="0" value="robotics"/>
-            </choice>
-        </element>
+        <element label="Thesis" max_length="40" name="thesis" type="string"/>
+        <element label="Dividend Yield" max_length="38" name="dividend_yield" type="decimal"/>
+        <element label="Volatility" max_length="38" name="volatility" type="decimal"/>
+        <element label="Recommended Account" max_length="40" name="recommended_account" type="string"/>
         <index name="index">
             <element name="ticker"/>
         </index>
