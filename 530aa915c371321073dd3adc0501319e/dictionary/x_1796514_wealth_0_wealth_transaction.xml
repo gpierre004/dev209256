@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element db_object_id="388ce999c371321073dd3adc0501310c" label="Wealth Transaction" max_length="40" name="x_1796514_wealth_0_wealth_transaction" type="collection">
+        <element label="Ticker" max_length="40" name="ticker" type="string"/>
+        <element label="Quantity" max_length="38" name="quantity" type="decimal"/>
+        <element label="Purchase Price" max_length="38" name="purchase_price" type="decimal"/>
+        <element label="Transaction Date" max_length="40" name="transaction_date" type="glide_date"/>
+        <element label="Type" max_length="40" name="type" type="choice">
+            <choice value="buy"/>
+            <choice value="sell"/>
+        </element>
+        <element label="Portfolio" max_length="32" name="portfolio" reference="x_1796514_wealth_0_wealth_track" type="reference"/>
+        <element attributes="edge_encryption_enabled=true" default="javascript:global.getNextObjNumberPadded();" label="Number" max_length="40" name="number" type="string"/>
+    </element>
+</database></content>
+<parameter name="filePath">/Users/dad/Library/CloudStorage/GoogleDrive-gpierre004@gmail.com/My Drive/Code/dev209256/530aa915c371321073dd3adc0501319e/dictionary/x_1796514_wealth_0_wealth_transaction.xml
