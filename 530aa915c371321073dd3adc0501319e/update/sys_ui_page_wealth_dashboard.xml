@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ui_page">
+    <sys_ui_page action="INSERT_OR_UPDATE">
+        <category>general</category>
+        <client_script/>
+        <description>Dashboard for Wealth Tracker showing portfolio allocations and watchlist recommendations</description>
+        <direct>false</direct>
+        <html><![CDATA[<?xml version="1.0" encoding="utf-8" ?>
+<j:jelly trim="false" xmlns:j="jelly:core" xmlns:g="glide" xmlns:j2="null" xmlns:g2="null">
+    <g:evaluate>
+        var portfolios = [];
+        var totalWealth = 0;
+        var taxBreakdown = {};
+        var gr = new GlideRecord('x_1796514_wealth_0_wealth_track');
+        gr.addQuery('active', true);
+        gr.query();
+        while (gr.next()) {
+            var value = gr.total_value || 0;
+            portfolios.push({
+                name: gr.account_name,
+                owner: gr.owner_name.getDisplayValue(),
+                tax_status: gr.tax_status,
+                total_value: value
+            });
+            totalWealth += value;
+            if (!taxBreakdown[gr.tax_status]) {
+                taxBreakdown[gr.tax_status] = 0;
+            }
+            taxBreakdown[gr.tax_status] += value;
+        }
+
+        var watchlist = [];
+        var gr2 = new GlideRecord('x_1796514_wealth_0_watchlist');
+        gr2.query();
+        while (gr2.next()) {
+            watchlist.push({
+                ticker: gr2.ticker.ticker,
+                thesis: gr2.thesis,
+                yield: gr2.dividend_yield,
+                recommendation: gr2.recommended_account
+            });
+        }
+    </g:evaluate>
+
+        <div style="padding: 20px;">
+        <h1>Wealth Tracker Dashboard</h1>
+
+        <h2>Total Wealth: $${totalWealth.toFixed(2)}</h2>
+
+        <h3>Allocation by Tax Status</h3>
+        <ul>
+            <j:forEach var="status" items="${taxBreakdown}">
+                <li>${status.key}: $${status.value.toFixed(2)} (${(status.value / totalWealth * 100).toFixed(1)}%)</li>
+            </j:forEach>
+        </ul>
+
+        <h2>Portfolios</h2>
+        <table border="1" style="width: 100%;">
+            <tr>
+                <th>Account Name</th>
+                <th>Owner</th>
+                <th>Tax Status</th>
+                <th>Total Value</th>
+            </tr>
+            <j:forEach var="portfolio" items="${portfolios}">
+                <tr>
+                    <td>${portfolio.name}</td>
+                    <td>${portfolio.owner}</td>
+                    <td>${portfolio.tax_status}</td>
+                    <td>$${portfolio.total_value.toFixed(2)}</td>
+                </tr>
+            </j:forEach>
+        </table>
+
+        <h2>Watchlist Recommendations</h2>
+        <table border="1" style="width: 100%;">
+            <tr>
+                <th>Ticker</th>
+                <th>Thesis</th>
+                <th>Dividend Yield</th>
+                <th>Recommended Account</th>
+            </tr>
+            <j:forEach var="item" items="${watchlist}">
+                <tr>
+                    <td>${item.ticker}</td>
+                    <td>${item.thesis}</td>
+                    <td>${item.yield}</td>
+                    <td>${item.recommendation}</td>
+                </tr>
+            </j:forEach>
+        </table>
+    </div>
+</j:jelly>]]></html>
+        <name>wealth_dashboard</name>
+        <processing_script/>
+        <sys_class_name>sys_ui_page</sys_class_name>
+        <sys_created_by>guyb</sys_created_by>
+        <sys_created_on>2025-12-13 13:00:00</sys_created_on>
+        <sys_id>hijk9012mnop3456abcd1234efgh5678</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Wealth Dashboard</sys_name>
+        <sys_package display_value="Wealth_Tracker_Portfolio" source="x_1796514_wealth_0">530aa915c371321073dd3adc0501319e</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Wealth_Tracker_Portfolio">530aa915c371321073dd3adc0501319e</sys_scope>
+        <sys_update_name>sys_ui_page_hijk9012mnop3456abcd1234efgh5678</sys_update_name>
+        <sys_updated_by>guyb</sys_updated_by>
+        <sys_updated_on>2025-12-13 13:00:00</sys_updated_on>
+        <title>Wealth Tracker Dashboard</title>
+        <type/>
+    </sys_ui_page>
+</record_update></content>
+<parameter name="filePath">/Users/dad/Library/CloudStorage/GoogleDrive-gpierre004@gmail.com/My Drive/Code/dev209256/530aa915c371321073dd3adc0501319e/update/sys_ui_page_hijk9012mnop3456abcd1234efgh5678.xml

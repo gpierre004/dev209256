@@ -23,11 +23,42 @@
         <role_conditions/>
         <script><![CDATA[(function executeRule(current, previous /*null when async*/) {
 
-    // Get the security record for sector
+    // Get the security record for sector and ticker
     var sec = new GlideRecord('x_1796514_wealth_0_security_list');
     sec.get(current.ticker);
-
+    var tickerSymbol = sec.ticker;
     var sector = sec.sector;
+
+    // Fetch dividend yield from Alpha Vantage API
+    var apiKey = gs.getProperty('x_1796514_wealth_0.alpha_vantage_api_key');
+    if (!apiKey) {
+        gs.log('Alpha Vantage API key not set');
+        current.dividend_yield = 0;
+    } else {
+        var request = new sn_ws.RESTMessageV2();
+        request.setHttpMethod('GET');
+        request.setEndpoint('https://www.alphavantage.co/query?function=OVERVIEW&symbol=' + tickerSymbol + '&apikey=' + apiKey);
+        request.setRequestHeader('Accept', 'application/json');
+
+        var response = request.execute();
+        var responseBody = response.getBody();
+        var httpStatus = response.getStatusCode();
+
+        if (httpStatus == 200) {
+            var data = JSON.parse(responseBody);
+            var dividendYield = parseFloat(data.DividendYield);
+            if (!isNaN(dividendYield)) {
+                current.dividend_yield = dividendYield;
+            } else {
+                current.dividend_yield = 0; // Default if not available
+            }
+        } else {
+            gs.log('API call failed for ' + tickerSymbol + ': ' + httpStatus);
+            current.dividend_yield = 0;
+        }
+    }
+
+    // Now apply logic
     var yield = current.dividend_yield;
     var thesis = current.thesis;
 
@@ -36,7 +67,7 @@
         current.recommended_account = 'IRA/401k';
     }
     // Logic B: Capital Appreciation Assets -> Taxable Accounts
-    else if (yield < 0.03 && (sector == 'Technology' || thesis.indexOf('Growth') >= 0)) {
+    else if (yield < 0.03 && (sector == 'Technology' || thesis.indexOf('Growth') >= 0 || thesis.indexOf('Robotics') >= 0)) {
         current.recommended_account = 'Taxable';
     }
     // Logic C: Legacy
