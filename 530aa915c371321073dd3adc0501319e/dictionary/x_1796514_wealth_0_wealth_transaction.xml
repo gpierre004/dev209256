@@ -4,12 +4,7 @@
         <element label="Quantity" max_length="38" name="quantity" type="decimal"/>
         <element label="Purchase Price" max_length="38" name="purchase_price" type="decimal"/>
         <element label="Transaction Date" max_length="40" name="transaction_date" type="glide_date"/>
-        <element choice="2" label="Type" max_length="40" name="type" type="choice">
-            <choice>
-                <element inactive_on_update="false" label="Buy" sequence="0" value="buy"/>
-                <element inactive_on_update="false" label="Sell" sequence="1" value="sell"/>
-            </choice>
-        </element>
+        <element label="Type" max_length="40" name="type" type="choice"/>
         <element label="Portfolio" max_length="32" name="portfolio" reference="x_1796514_wealth_0_wealth_track" type="reference"/>
         <element attributes="edge_encryption_enabled=true" default="javascript:global.getNextObjNumberPadded();" label="Number" max_length="40" name="number" type="string"/>
     </element>
