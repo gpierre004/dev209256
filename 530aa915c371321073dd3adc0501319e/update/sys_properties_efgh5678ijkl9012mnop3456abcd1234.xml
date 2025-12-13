@@ -23,4 +23,5 @@
         <value/>
         <write_roles>admin</write_roles>
     </sys_properties>
+    <sys_translated_text action="delete_multiple" query="documentkey=efgh5678ijkl9012mnop3456abcd1234"/>
 </record_update>

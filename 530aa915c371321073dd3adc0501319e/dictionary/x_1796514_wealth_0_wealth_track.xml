@@ -1,5 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?><database>
     <element db_object_id="736a6955c371321073dd3adc05013134" label="Wealth Track" max_length="40" name="x_1796514_wealth_0_wealth_track" type="collection">
+        <element choice="3" label="Tax Status" max_length="40" name="tax_status" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Traditional IRA" sequence="2" value="traditional_ira"/>
+                <element inactive_on_update="false" label="401k" sequence="3" value="401k"/>
+                <element inactive_on_update="false" label="Taxable" sequence="0" value="taxable"/>
+                <element inactive_on_update="false" label="Roth IRA" sequence="1" value="roth_ira"/>
+            </choice>
+        </element>
         <element display="true" label="Account Number" max_length="40" name="account_number" type="string"/>
         <element label="Custodien" max_length="32" name="custodien" reference="sys_user" type="reference"/>
         <element label="Total Value" max_length="38" name="total_value" type="decimal"/>
@@ -8,16 +16,6 @@
         <element choice="3" label="Time Horizon" max_length="40" name="time_horizon" type="choice">
             <choice>
                 <element inactive_on_update="false" label="Long" sequence="0" value="long"/>
-                <element inactive_on_update="false" label="Short" sequence="1" value="short"/>
-                <element inactive_on_update="false" label="Legacy" sequence="2" value="legacy"/>
-            </choice>
-        </element>
-        <element choice="3" label="Tax Status" max_length="40" name="tax_status" type="choice">
-            <choice>
-                <element inactive_on_update="false" label="Taxable" sequence="0" value="taxable"/>
-                <element inactive_on_update="false" label="Roth IRA" sequence="1" value="roth_ira"/>
-                <element inactive_on_update="false" label="Traditional IRA" sequence="2" value="traditional_ira"/>
-                <element inactive_on_update="false" label="401k" sequence="3" value="401k"/>
             </choice>
         </element>
         <element label="Active" max_length="40" name="active" type="boolean"/>
