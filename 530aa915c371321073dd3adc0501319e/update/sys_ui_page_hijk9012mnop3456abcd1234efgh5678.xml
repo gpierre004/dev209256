@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ui_page">
+    <sys_ui_page action="INSERT_OR_UPDATE">
+        <category>general</category>
+        <client_script><![CDATA[]]></client_script>
+        <description>Dashboard for Wealth Tracker showing portfolio allocations and watchlist recommendations</description>
+        <direct>false</direct>
+        <endpoint>x_1796514_wealth_0_wealth_dashboard.do</endpoint>
+        <html><![CDATA[<?xml version="1.0" encoding="utf-8" ?>
+<j:jelly trim="false" xmlns:j="jelly:core" xmlns:g="glide" xmlns:j2="null" xmlns:g2="null">
+    <g:evaluate var="jvar_portfolios">
+        var portfolios = [];
+        var totalWealth = 0;
+        var taxBreakdown = {};
+        
+        var gr = new GlideRecord('x_1796514_wealth_0_wealth_track');
+        gr.addQuery('active', true);
+        gr.query();
+        
+        while (gr.next()) {
+            var value = parseFloat(gr.getValue('total_value')) || 0;
+            var taxStatus = gr.getValue('tax_status') || 'Unknown';
+            var portfolio = {
+                name: gr.getValue('account_name') || 'Unknown',
+                owner: gr.owner_name.getDisplayValue() || 'Unknown',
+                tax_status: taxStatus,
+                total_value: value
+            };
+            portfolios.push(portfolio);
+            totalWealth += value;
+            
+            if (!taxBreakdown[taxStatus]) {
+                taxBreakdown[taxStatus] = 0;
+            }
+            taxBreakdown[taxStatus] += value;
+        }
+
+        var watchlist = [];
+        var gr2 = new GlideRecord('x_1796514_wealth_0_watchlist');
+        gr2.query();
+        
+        while (gr2.next()) {
+            var item = {
+                ticker: gr2.ticker.getDisplayValue() || 'Unknown',
+                thesis: gr2.getValue('thesis') || '',
+                dividend_yield: gr2.getValue('dividend_yield') || '0',
+                recommended_account: gr2.getValue('recommended_account') || ''
+            };
+            watchlist.push(item);
+        }
+        
+        // Make variables available to Jelly
+        jvar_portfolios = portfolios;
+        jvar_watchlist = watchlist;
+        jvar_totalWealth = totalWealth;
+        jvar_taxBreakdown = taxBreakdown;
+    </g:evaluate>
+
+    <div style="padding: 20px; font-family: Arial, sans-serif;">
+        <h1 style="color: #0066cc;">Wealth Tracker Dashboard</h1>
+
+        <div style="background: #f5f5f5; padding: 15px; margin: 20px 0; border-radius: 5px;">
+            <h2 style="color: #333;">Total Wealth: $<j:out value="${jvar_totalWealth}"/></h2>
+        </div>
+
+        <h3 style="color: #333;">Allocation by Tax Status</h3>
+        <table border="1" style="width: 100%; border-collapse: collapse; margin-bottom: 30px;">
+            <tr style="background: #0066cc; color: white;">
+                <th style="padding: 10px; text-align: left;">Tax Status</th>
+                <th style="padding: 10px; text-align: right;">Amount</th>
+                <th style="padding: 10px; text-align: right;">Percentage</th>
+            </tr>
+            <j:forEach var="jvar_status" items="${jvar_taxBreakdown}">
+                <tr>
+                    <td style="padding: 8px;">${jvar_status.key}</td>
+                    <td style="padding: 8px; text-align: right;">$<g:evaluate>
+                        out.print(new Number(jvar_status.value).toFixed(2));
+                    </g:evaluate></td>
+                    <td style="padding: 8px; text-align: right;"><g:evaluate>
+                        var pct = jvar_totalWealth > 0 ? (jvar_status.value / jvar_totalWealth * 100).toFixed(1) : 0;
+                        out.print(pct + '%');
+                    </g:evaluate></td>
+                </tr>
+            </j:forEach>
+        </table>
+
+        <h2 style="color: #333;">Portfolios</h2>
+        <table border="1" style="width: 100%; border-collapse: collapse; margin-bottom: 30px;">
+            <tr style="background: #0066cc; color: white;">
+                <th style="padding: 10px; text-align: left;">Account Name</th>
+                <th style="padding: 10px; text-align: left;">Owner</th>
+                <th style="padding: 10px; text-align: left;">Tax Status</th>
+                <th style="padding: 10px; text-align: right;">Total Value</th>
+            </tr>
+            <j:forEach var="jvar_portfolio" items="${jvar_portfolios}">
+                <tr>
+                    <td style="padding: 8px;">${jvar_portfolio.name}</td>
+                    <td style="padding: 8px;">${jvar_portfolio.owner}</td>
+                    <td style="padding: 8px;">${jvar_portfolio.tax_status}</td>
+                    <td style="padding: 8px; text-align: right;">$<g:evaluate>
+                        out.print(new Number(jvar_portfolio.total_value).toFixed(2));
+                    </g:evaluate></td>
+                </tr>
+            </j:forEach>
+        </table>
+
+        <h2 style="color: #333;">Watchlist Recommendations</h2>
+        <table border="1" style="width: 100%; border-collapse: collapse;">
+            <tr style="background: #0066cc; color: white;">
+                <th style="padding: 10px; text-align: left;">Ticker</th>
+                <th style="padding: 10px; text-align: left;">Thesis</th>
+                <th style="padding: 10px; text-align: right;">Dividend Yield</th>
+                <th style="padding: 10px; text-align: left;">Recommended Account</th>
+            </tr>
+            <j:forEach var="jvar_item" items="${jvar_watchlist}">
+                <tr>
+                    <td style="padding: 8px;">${jvar_item.ticker}</td>
+                    <td style="padding: 8px;">${jvar_item.thesis}</td>
+                    <td style="padding: 8px; text-align: right;">${jvar_item.dividend_yield}</td>
+                    <td style="padding: 8px;">${jvar_item.recommended_account}</td>
+                </tr>
+            </j:forEach>
+        </table>
+    </div>
+</j:jelly>]]></html>
+        <name>wealth_dashboard</name>
+        <processing_script><![CDATA[]]></processing_script>
+        <sys_class_name>sys_ui_page</sys_class_name>
+        <sys_created_by>guyb</sys_created_by>
+        <sys_created_on>2025-12-13 13:00:00</sys_created_on>
+        <sys_customer_update>false</sys_customer_update>
+        <sys_id>hijk9012mnop3456abcd1234efgh5678</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>wealth_dashboard</sys_name>
+        <sys_package display_value="Wealth_Tracker_Portfolio" source="x_1796514_wealth_0">530aa915c371321073dd3adc0501319e</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Wealth_Tracker_Portfolio">530aa915c371321073dd3adc0501319e</sys_scope>
+        <sys_update_name>sys_ui_page_hijk9012mnop3456abcd1234efgh5678</sys_update_name>
+        <sys_updated_by>guyb</sys_updated_by>
+        <sys_updated_on>2025-12-13 13:00:00</sys_updated_on>
+    </sys_ui_page>
+</record_update>

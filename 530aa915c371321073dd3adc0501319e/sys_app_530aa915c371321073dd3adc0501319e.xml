@@ -14,7 +14,7 @@
         <license_definition/>
         <license_model>none</license_model>
         <logo/>
-        <menu/>
+        <menu display_value="Wealth Tracker">abcd1234efgh5678ijkl9012mnop3456</menu>
         <name>Wealth_Tracker_Portfolio</name>
         <package_json/>
         <private>false</private>
