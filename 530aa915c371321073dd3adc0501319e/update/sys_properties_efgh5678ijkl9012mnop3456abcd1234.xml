@@ -12,7 +12,7 @@
         <sys_created_on>2025-12-13 12:30:00</sys_created_on>
         <sys_id>efgh5678ijkl9012mnop3456abcd1234</sys_id>
         <sys_mod_count>0</sys_mod_count>
-        <sys_name>Alpha Vantage API Key</sys_name>
+        <sys_name>x_1796514_wealth_0.alpha_vantage_api_key</sys_name>
         <sys_package display_value="Wealth_Tracker_Portfolio" source="x_1796514_wealth_0">530aa915c371321073dd3adc0501319e</sys_package>
         <sys_policy/>
         <sys_scope display_value="Wealth_Tracker_Portfolio">530aa915c371321073dd3adc0501319e</sys_scope>
@@ -20,8 +20,7 @@
         <sys_updated_by>guyb</sys_updated_by>
         <sys_updated_on>2025-12-13 12:30:00</sys_updated_on>
         <type>string</type>
-        <value>YOUR_API_KEY_HERE</value>
+        <value/>
         <write_roles>admin</write_roles>
     </sys_properties>
-</record_update></content>
-<parameter name="filePath">/Users/dad/Library/CloudStorage/GoogleDrive-gpierre004@gmail.com/My Drive/Code/dev209256/530aa915c371321073dd3adc0501319e/update/sys_properties_alpha_vantage_key.xml
+</record_update>
