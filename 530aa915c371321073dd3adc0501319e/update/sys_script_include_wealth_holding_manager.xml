@@ -19,6 +19,8 @@ WealthHoldingManager.prototype = {
 
     recalcHolding: function(ticker, portfolio) {
         if (!ticker || !portfolio) return null;
+        // Normalize ticker string
+        ticker = ('' + ticker).trim().toUpperCase();
         var trans2 = new GlideRecord('x_1796514_wealth_0_wealth_transaction');
         trans2.addQuery('ticker', ticker);
         trans2.addQuery('portfolio', portfolio);
@@ -40,7 +42,7 @@ WealthHoldingManager.prototype = {
         }
         var rem = tBuyQty - tSellQty;
         if (rem < 0) {
-            gs.debug('WealthHoldingManager: sell quantity exceeds buys for ' + ticker + ' in ' + portfolio + ', setting quantity to 0');
+            gs.info('WealthHoldingManager: sell quantity exceeds buys for ' + ticker + ' in ' + portfolio + ', setting quantity to 0');
             rem = 0;
         }
         var cbase = (tBuyQty > 0) ? (tBuyCost / tBuyQty) : 0.0;
@@ -77,7 +79,200 @@ WealthHoldingManager.prototype = {
         return null;
     },
 
+    getHoldingRecord: function(ticker, portfolio) {
+        if (!ticker || !portfolio) return null;
+        ticker = ('' + ticker).trim().toUpperCase();
+        var hold = new GlideRecord('x_1796514_wealth_0_wealth_track_holding');
+        hold.addQuery('ticker', ticker);
+        hold.addQuery('portfolio', portfolio);
+        hold.query();
+        if (hold.next()) return hold;
+        return null;
+    },
+
+    applyIncrementalUpdate: function(holdGR, transGR) {
+        // Apply simple incremental changes (inserts only) and return the hold sys_id or null if not simple
+        if (!holdGR || !transGR) return null;
+        var qty = this.toNumber(transGR.quantity);
+        if (qty <= 0) return null; // non-positive quantities require recalc
+        var ttype = ('' + transGR.type).toLowerCase();
+        if (ttype == 'buy') {
+            var existingQty = this.toNumber(holdGR.quantity);
+            var existingCost = this.toNumber(holdGR.cost_basis);
+            var price = this.toNumber(transGR.purchase_price);
+            var newQty = existingQty + qty;
+            if (newQty <= 0) return null;
+            var newCost = (existingQty * existingCost + qty * price) / newQty;
+            holdGR.quantity = newQty;
+            holdGR.cost_basis = newCost;
+            if (price) holdGR.purchase_price = price;
+            holdGR.update();
+            return holdGR.getUniqueValue();
+        } else if (ttype == 'sell') {
+            var existingQty = this.toNumber(holdGR.quantity);
+            if (qty > existingQty) return null; // oversell -> recalc
+            var newQty = existingQty - qty;
+            if (newQty == 0) {
+                // remove holding
+                holdGR.deleteRecord();
+                return null;
+            }
+            holdGR.quantity = newQty;
+            holdGR.update();
+            return holdGR.getUniqueValue();
+        }
+        return null;
+    },
+
+        isLastTransaction: function(transSysId, ticker, portfolio) {
+            var tgr = new GlideRecord('x_1796514_wealth_0_wealth_transaction');
+            tgr.addQuery('ticker', ('' + ticker).trim().toUpperCase());
+            tgr.addQuery('portfolio', portfolio);
+            tgr.orderByDesc('transaction_date');
+            tgr.orderByDesc('sys_created_on');
+            tgr.setLimit(1);
+            tgr.query();
+            if (tgr.next()) {
+                return (tgr.getUniqueValue() == transSysId);
+            }
+            return false;
+        },
+
+        hasSells: function(ticker, portfolio) {
+            var tgr = new GlideAggregate('x_1796514_wealth_0_wealth_transaction');
+            tgr.addQuery('ticker', ('' + ticker).trim().toUpperCase());
+            tgr.addQuery('portfolio', portfolio);
+            tgr.addQuery('type', 'sell');
+            tgr.addAggregate('COUNT');
+            tgr.query();
+            if (tgr.next()) {
+                var cnt = parseInt(tgr.getAggregate('COUNT')) || 0;
+                return (cnt > 0);
+            }
+            return false;
+        },
+
+        reverseBuyWhenNoSells: function(holdGR, prevBuy) {
+            // Only safe when no sell transactions exist for the pair
+            if (!holdGR || !prevBuy) return null;
+            var existingQty = this.toNumber(holdGR.quantity);
+            var existingCost = this.toNumber(holdGR.cost_basis);
+            var prevQty = this.toNumber(prevBuy.quantity);
+            var prevPrice = this.toNumber(prevBuy.purchase_price);
+            var newQty = existingQty - prevQty;
+            if (newQty < 0) return null;
+            if (newQty == 0) {
+                holdGR.deleteRecord();
+                return null;
+            }
+            var oldTotalBuyCost = existingQty * existingCost;
+            var newTotalBuyCost = oldTotalBuyCost - (prevQty * prevPrice);
+            var newCost = newTotalBuyCost / newQty;
+            holdGR.quantity = newQty;
+            holdGR.cost_basis = newCost;
+            holdGR.update();
+            return holdGR.getUniqueValue();
+        },
+
+        reverseSell: function(holdGR, prevSell) {
+            if (!holdGR || !prevSell) return null;
+            var existingQty = this.toNumber(holdGR.quantity);
+            var prevQty = this.toNumber(prevSell.quantity);
+            var newQty = existingQty + prevQty;
+            holdGR.quantity = newQty;
+            holdGR.update();
+            return holdGR.getUniqueValue();
+        },
+
+        applyUpdateDelta: function(prevTrans, currTrans) {
+            // Attempt safe incremental update for update operations; return hold sys_id or null if fallback
+            if (!prevTrans || !currTrans) return null;
+            var ticker = ('' + currTrans.ticker).trim().toUpperCase();
+            var portfolio = currTrans.portfolio;
+            var prevId = prevTrans.getUniqueValue();
+            if (!this.isLastTransaction(prevId, ticker, portfolio)) return null;
+            var holdGR = this.getHoldingRecord(ticker, portfolio);
+            if (!holdGR) return null;
+            var prevType = ('' + prevTrans.type).toLowerCase();
+            var currType = ('' + currTrans.type).toLowerCase();
+            var sellsExist = this.hasSells(ticker, portfolio);
+            // Only handle safe cases:
+            // 1) prevType and currType are 'buy' and no sells exist
+            // 2) prevType and currType are 'sell'
+            // 3) prevType == 'sell' and currType == 'buy' or vice versa -> fallback
+            if (prevType == 'buy' && currType == 'buy' && !sellsExist) {
+                // compute delta in qty
+                var deltaQty = this.toNumber(currTrans.quantity) - this.toNumber(prevTrans.quantity);
+                var deltaPrice = this.toNumber(currTrans.purchase_price) - this.toNumber(prevTrans.purchase_price);
+                if (deltaQty == 0 && deltaPrice == 0) return holdGR.getUniqueValue();
+                if (deltaQty > 0) {
+                    // treat as incremental insertion
+                    return this.applyIncrementalUpdate(holdGR, currTrans);
+                } else if (deltaQty < 0) {
+                    // reduce the buy: reverse the prev buy amount
+                    // We can recalc new quantity and cost basis by removing prevTrans then adding currTrans
+                    var reversed = this.reverseBuyWhenNoSells(holdGR, prevTrans);
+                    if (reversed === null) {
+                        // if no hold now, maybe currTrans re-adds
+                        if (this.toNumber(currTrans.quantity) > 0) {
+                            holdGR.initialize();
+                            holdGR.ticker = ticker;
+                            holdGR.quantity = this.toNumber(currTrans.quantity);
+                            holdGR.cost_basis = this.toNumber(currTrans.purchase_price);
+                            holdGR.portfolio = portfolio;
+                            var nid = holdGR.insert();
+                            return nid;
+                        }
+                        return null;
+                    }
+                    // After reversal, apply currTrans as incremental insert
+                    var hold2 = this.getHoldingRecord(ticker, portfolio);
+                    return this.applyIncrementalUpdate(hold2, currTrans);
+                }
+            } else if (prevType == 'sell' && currType == 'sell') {
+                // delta of sells
+                var deltaQty = this.toNumber(currTrans.quantity) - this.toNumber(prevTrans.quantity);
+                if (deltaQty == 0) return holdGR.getUniqueValue();
+                if (deltaQty > 0) {
+                    // apply additional sell decrement
+                    if (this.toNumber(holdGR.quantity) < deltaQty) return null;
+                    holdGR.quantity = this.toNumber(holdGR.quantity) - deltaQty;
+                    if (this.toNumber(holdGR.quantity) == 0) {
+                        holdGR.deleteRecord();
+                        return null;
+                    }
+                    holdGR.update();
+                    return holdGR.getUniqueValue();
+                } else { // negative delta -> sell decreased -> add qty back
+                    holdGR.quantity = this.toNumber(holdGR.quantity) - deltaQty; // deltaQty negative
+                    holdGR.update();
+                    return holdGR.getUniqueValue();
+                }
+            }
+            return null;
+        },
+
+        applyDelete: function(prevTrans) {
+            if (!prevTrans) return null;
+            var ticker = ('' + prevTrans.ticker).trim().toUpperCase();
+            var portfolio = prevTrans.portfolio;
+            var prevId = prevTrans.getUniqueValue();
+            if (!this.isLastTransaction(prevId, ticker, portfolio)) return null;
+            var holdGR = this.getHoldingRecord(ticker, portfolio);
+            if (!holdGR) return null;
+            var prevType = ('' + prevTrans.type).toLowerCase();
+            if (prevType == 'buy') {
+                // Only safe if there are no sells in the history
+                if (this.hasSells(ticker, portfolio)) return null;
+                return this.reverseBuyWhenNoSells(holdGR, prevTrans);
+            } else if (prevType == 'sell') {
+                return this.reverseSell(holdGR, prevTrans);
+            }
+            return null;
+        },
+
     populateTransactionsForPair: function(ticker, portfolio, holdSysId) {
+        ticker = ('' + ticker).trim().toUpperCase();
         var tgr = new GlideRecord('x_1796514_wealth_0_wealth_transaction');
         tgr.addQuery('ticker', ticker);
         tgr.addQuery('portfolio', portfolio);

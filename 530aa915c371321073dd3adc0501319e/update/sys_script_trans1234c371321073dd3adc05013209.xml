@@ -32,15 +32,54 @@
 
         // Use shared WHM script include to recalc holdings
         var whm = new WealthHoldingManager();
+        gs.info('Process Transaction BR: called for transaction ' + current.sys_id + ' ticker=' + current.ticker + ' portfolio=' + current.portfolio);
 
-        // Recalculate for current ticker/portfolio and set transaction.holding accordingly
-        var currentHoldId = whm.recalcHolding(current.ticker, current.portfolio);
+        // Handle different operations: insert, update, delete
+        var currentHoldId = null;
+        // Delete: previous exists and current may be null
+        if (previous && (!current || (current && previous.sys_id == current.sys_id && previous.operation && previous.operation == 'delete'))) {
+            // Try safe incremental delete reversal
+            var delResult = whm.applyDelete(previous);
+            if (delResult !== null) {
+                // delResult is hold sys_id or null if hold removed
+                whm.populateTransactionsForPair(previous.ticker, previous.portfolio, delResult);
+            } else {
+                var recid = whm.recalcHolding(previous.ticker, previous.portfolio);
+                whm.populateTransactionsForPair(previous.ticker, previous.portfolio, recid);
+            }
+        } else if (previous && current) {
+            // Update
+            var updResult = whm.applyUpdateDelta(previous, current);
+            if (updResult) {
+                currentHoldId = updResult;
+                whm.populateTransactionsForPair(current.ticker, current.portfolio, currentHoldId);
+            } else {
+                currentHoldId = whm.recalcHolding(current.ticker, current.portfolio);
+                whm.populateTransactionsForPair(current.ticker, current.portfolio, currentHoldId);
+            }
+        } else {
+            // Insert
+            var holdRec = whm.getHoldingRecord(current.ticker, current.portfolio);
+            if (holdRec) {
+                var incrementalResult = whm.applyIncrementalUpdate(holdRec, current);
+                if (incrementalResult) {
+                    currentHoldId = incrementalResult; // successfully updated
+                    gs.info('Process Transaction BR: incremental update applied, hold=' + currentHoldId);
+                }
+            }
+            if (!currentHoldId) {
+                currentHoldId = whm.recalcHolding(current.ticker, current.portfolio);
+                whm.populateTransactionsForPair(current.ticker, current.portfolio, currentHoldId);
+            }
+        }
+        gs.info('Process Transaction BR: recalc returned hold=' + currentHoldId + ' for transaction ' + current.sys_id);
         if (currentHoldId) {
             if (!current.holding || current.holding.toString() != currentHoldId) {
                 var tgr = new GlideRecord('x_1796514_wealth_0_wealth_transaction');
                 if (tgr.get(current.sys_id)) {
                     tgr.holding = currentHoldId;
                     tgr.update();
+                    gs.info('Process Transaction BR: updated transaction ' + current.sys_id + ' holding=' + currentHoldId);
                 }
             }
         } else {
@@ -55,7 +94,8 @@
         }
         // If update and change of ticker/portfolio, recalc for previous values too
         if (previous && (previous.ticker != current.ticker || previous.portfolio != current.portfolio)) {
-            whm.recalcHolding(previous.ticker, previous.portfolio);
+            var prevHoldId = whm.recalcHolding(previous.ticker, previous.portfolio);
+            whm.populateTransactionsForPair(previous.ticker, previous.portfolio, prevHoldId);
         }
 
     })(current, previous);]]></script>
@@ -75,6 +115,6 @@
         <sys_updated_by>guyb</sys_updated_by>
         <sys_updated_on>2025-12-13 16:00:00</sys_updated_on>
         <template/>
-        <when>async</when>
+        <when>after</when>
     </sys_script>
 </record_update>
