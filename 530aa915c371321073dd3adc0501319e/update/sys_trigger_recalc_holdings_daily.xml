@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<record_update>
+    <sys_trigger action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <name>Daily Recalc Holdings</name>
+        <description>Scheduled background job to recalc holdings and update transaction.holding daily</description>
+        <cron_expression>0 0 2 * * ?</cron_expression>
+        <timezone>UTC</timezone>
+        <script><![CDATA[
+var whm = new WealthHoldingManager();
+var pairs = whm.recalcAllAndPopulate();
+gs.print('Scheduled Daily Recalc Holdings: processed ' + pairs + ' ticker+portfolio pairs.');
+]]></script>
+        <sys_class_name>sys_trigger</sys_class_name>
+        <sys_created_by>guyb</sys_created_by>
+        <sys_created_on>2025-12-13 18:20:00</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>trg_recalcholdings_daily_1234c371321073dd3adc05013214</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Daily Recalc Holdings</sys_name>
+        <sys_package display_value="Wealth_Tracker_Portfolio" source="x_1796514_wealth_0">530aa915c371321073dd3adc0501319e</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Wealth_Tracker_Portfolio">530aa915c371321073dd3adc0501319e</sys_scope>
+        <sys_update_name>sys_trigger_recalc_holdings_daily</sys_update_name>
+        <sys_updated_by>guyb</sys_updated_by>
+        <sys_updated_on>2025-12-13 18:20:00</sys_updated_on>
+    </sys_trigger>
+</record_update>

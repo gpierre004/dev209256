@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<record_update>
+    <sys_script action="INSERT_OR_UPDATE">
+        <access>public</access>
+        <active>true</active>
+        <advanced>true</advanced>
+        <collection>sys_script_include</collection>
+        <description>Utility class to recalculate holdings and populate transaction.holding references.</description>
+        <execute_function>false</execute_function>
+        <name>WealthHoldingManager</name>
+        <script><![CDATA[var WealthHoldingManager = Class.create();
+WealthHoldingManager.prototype = {
+    initialize: function() {},
+
+    toNumber: function(v) {
+        if (v === null || v === undefined || v === '') return 0;
+        return parseFloat('' + v) || 0;
+    },
+
+    recalcHolding: function(ticker, portfolio) {
+        if (!ticker || !portfolio) return null;
+        var trans2 = new GlideRecord('x_1796514_wealth_0_wealth_transaction');
+        trans2.addQuery('ticker', ticker);
+        trans2.addQuery('portfolio', portfolio);
+        trans2.query();
+
+        var tBuyQty = 0.0, tBuyCost = 0.0, tSellQty = 0.0;
+        var lastBuyP = 0.0, lastBuyD = '';
+        while (trans2.next()) {
+            var q2 = this.toNumber(trans2.quantity);
+            var p2 = this.toNumber(trans2.purchase_price);
+            if (trans2.type == 'buy') {
+                tBuyQty += q2;
+                tBuyCost += (q2 * p2);
+                lastBuyP = p2;
+                lastBuyD = trans2.transaction_date;
+            } else if (trans2.type == 'sell') {
+                tSellQty += q2;
+            }
+        }
+        var rem = tBuyQty - tSellQty;
+        if (rem < 0) {
+            gs.debug('WealthHoldingManager: sell quantity exceeds buys for ' + ticker + ' in ' + portfolio + ', setting quantity to 0');
+            rem = 0;
+        }
+        var cbase = (tBuyQty > 0) ? (tBuyCost / tBuyQty) : 0.0;
+
+        var hold = new GlideRecord('x_1796514_wealth_0_wealth_track_holding');
+        hold.addQuery('ticker', ticker);
+        hold.addQuery('portfolio', portfolio);
+        hold.query();
+        if (hold.next()) {
+            if (rem > 0) {
+                hold.quantity = rem;
+                hold.cost_basis = cbase;
+                if (lastBuyP) hold.purchase_price = lastBuyP;
+                if (lastBuyD) hold.date_acquired = lastBuyD;
+                hold.update();
+                return hold.getUniqueValue();
+            } else {
+                hold.deleteRecord();
+                return null;
+            }
+        } else {
+            if (rem > 0) {
+                hold.initialize();
+                hold.ticker = ticker;
+                hold.quantity = rem;
+                hold.cost_basis = cbase;
+                hold.purchase_price = lastBuyP;
+                hold.portfolio = portfolio;
+                hold.date_acquired = lastBuyD;
+                var nid = hold.insert();
+                return nid;
+            }
+        }
+        return null;
+    },
+
+    populateTransactionsForPair: function(ticker, portfolio, holdSysId) {
+        var tgr = new GlideRecord('x_1796514_wealth_0_wealth_transaction');
+        tgr.addQuery('ticker', ticker);
+        tgr.addQuery('portfolio', portfolio);
+        tgr.query();
+        while (tgr.next()) {
+            if (holdSysId) tgr.holding = holdSysId; else tgr.holding = '';
+            tgr.update();
+        }
+    },
+
+    recalcAllAndPopulate: function() {
+        var pairs = 0;
+        var ga = new GlideAggregate('x_1796514_wealth_0_wealth_transaction');
+        ga.addAggregate('COUNT');
+        ga.groupBy('ticker');
+        ga.groupBy('portfolio');
+        ga.query();
+        while (ga.next()) {
+            var t = ga.getValue('ticker');
+            var p = ga.getValue('portfolio');
+            var hid = this.recalcHolding(t, p);
+            this.populateTransactionsForPair(t, p, hid);
+            pairs++;
+        }
+        return pairs;
+    },
+
+    type: 'WealthHoldingManager'
+};
+]]></script>
+        <sys_class_name>sys_script_include</sys_class_name>
+        <sys_created_by>guyb</sys_created_by>
+        <sys_created_on>2025-12-13 18:15:00</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>wealthholdmgr1234c371321073dd3adc05013213</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>WealthHoldingManager</sys_name>
+        <sys_package display_value="Wealth_Tracker_Portfolio" source="x_1796514_wealth_0">530aa915c371321073dd3adc0501319e</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Wealth_Tracker_Portfolio">530aa915c371321073dd3adc0501319e</sys_scope>
+        <sys_update_name>sys_script_include_wealth_holding_manager</sys_update_name>
+        <sys_updated_by>guyb</sys_updated_by>
+        <sys_updated_on>2025-12-13 18:15:00</sys_updated_on>
+    </sys_script>
+</record_update>

@@ -5,7 +5,8 @@
         <action_delete>false</action_delete>
         <action_insert>true</action_insert>
         <action_query>false</action_query>
-        <action_update>false</action_update>
+            <action_update>true</action_update>
+            <action_delete>true</action_delete>
         <active>true</active>
         <add_message>false</add_message>
         <advanced>true</advanced>
@@ -27,47 +28,37 @@
         <rest_service_text/>
         <rest_variables/>
         <role_conditions/>
-        <script><![CDATA[(function executeRule(current, previous /*null when async*/) {
+            <script><![CDATA[(function executeRule(current, previous /*null when async*/) {
 
-    var holding = new GlideRecord('x_1796514_wealth_0_wealth_track_holding');
-    holding.addQuery('ticker', current.ticker);
-    holding.addQuery('portfolio', current.portfolio);
-    holding.query();
+        // Use shared WHM script include to recalc holdings
+        var whm = new WealthHoldingManager();
 
-    if (holding.next()) {
-        if (current.type == 'buy') {
-            var newQuantity = holding.quantity + current.quantity;
-            var newCostBasis = ((holding.quantity * holding.cost_basis) + (current.quantity * current.purchase_price)) / newQuantity;
-            holding.quantity = newQuantity;
-            holding.cost_basis = newCostBasis;
-            holding.purchase_price = current.purchase_price; // update to latest
-        } else if (current.type == 'sell') {
-            if (holding.quantity >= current.quantity) {
-                holding.quantity -= current.quantity;
-                // For sell, cost_basis remains, or adjust if needed
-            } else {
-                gs.debug('Not enough shares to sell');
-                return;
+        // Recalculate for current ticker/portfolio and set transaction.holding accordingly
+        var currentHoldId = whm.recalcHolding(current.ticker, current.portfolio);
+        if (currentHoldId) {
+            if (!current.holding || current.holding.toString() != currentHoldId) {
+                var tgr = new GlideRecord('x_1796514_wealth_0_wealth_transaction');
+                if (tgr.get(current.sys_id)) {
+                    tgr.holding = currentHoldId;
+                    tgr.update();
+                }
+            }
+        } else {
+            // No holding exists for current pair -> clear holding ref if present
+            if (current.holding) {
+                var tgr2 = new GlideRecord('x_1796514_wealth_0_wealth_transaction');
+                if (tgr2.get(current.sys_id)) {
+                    tgr2.holding = '';
+                    tgr2.update();
+                }
             }
         }
-        holding.update();
-    } else {
-        if (current.type == 'buy') {
-            // Create new holding
-            holding.initialize();
-            holding.ticker = current.ticker;
-            holding.quantity = current.quantity;
-            holding.cost_basis = current.quantity * current.purchase_price;
-            holding.purchase_price = current.purchase_price;
-            holding.portfolio = current.portfolio;
-            holding.date_acquired = current.transaction_date;
-            holding.insert();
-        } else {
-            gs.debug('Cannot sell non-existing holding');
+        // If update and change of ticker/portfolio, recalc for previous values too
+        if (previous && (previous.ticker != current.ticker || previous.portfolio != current.portfolio)) {
+            whm.recalcHolding(previous.ticker, previous.portfolio);
         }
-    }
 
-})(current, previous);]]></script>
+    })(current, previous);]]></script>
         <sys_class_name>sys_script</sys_class_name>
         <sys_created_by>guyb</sys_created_by>
         <sys_created_on>2025-12-13 16:00:00</sys_created_on>
