@@ -4,5 +4,6 @@
         <element attributes="edge_encryption_enabled=true" default="javascript:global.getNextObjNumberPadded();" label="Number" max_length="40" name="number" type="string"/>
         <element label="Active" max_length="40" name="active" type="boolean"/>
         <element label="Sector" max_length="40" name="sector" type="string"/>
+        <element label="Industry" max_length="40" name="industry" type="string"/>
     </element>
 </database>
