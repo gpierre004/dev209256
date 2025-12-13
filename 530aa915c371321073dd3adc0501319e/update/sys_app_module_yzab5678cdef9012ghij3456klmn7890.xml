@@ -35,7 +35,7 @@
         <title>Dashboard</title>
         <uncancelable>false</uncancelable>
         <view_name/>
-        <window_name/>
         <url>wealth_dashboard.do</url>
+        <window_name/>
     </sys_app_module>
 </record_update>

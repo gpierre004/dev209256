@@ -31,11 +31,11 @@
         <sys_update_name>sys_app_module_uvwx1234yzab5678cdef9012ghij3456</sys_update_name>
         <sys_updated_by>guyb</sys_updated_by>
         <sys_updated_on>2025-12-13 13:00:00</sys_updated_on>
+        <table>x_1796514_wealth_0_watchlist</table>
         <timeline_page/>
         <title>Watchlist</title>
         <uncancelable>false</uncancelable>
         <view_name/>
         <window_name/>
-        <table>x_1796514_wealth_0_watchlist</table>
     </sys_app_module>
 </record_update>

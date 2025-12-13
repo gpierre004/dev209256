@@ -31,11 +31,11 @@
         <sys_update_name>sys_app_module_qrst7890uvwx1234yzab5678cdef9012</sys_update_name>
         <sys_updated_by>guyb</sys_updated_by>
         <sys_updated_on>2025-12-13 13:00:00</sys_updated_on>
+        <table>x_1796514_wealth_0_security_list</table>
         <timeline_page/>
         <title>Securities</title>
         <uncancelable>false</uncancelable>
         <view_name/>
         <window_name/>
-        <table>x_1796514_wealth_0_security_list</table>
     </sys_app_module>
 </record_update>
