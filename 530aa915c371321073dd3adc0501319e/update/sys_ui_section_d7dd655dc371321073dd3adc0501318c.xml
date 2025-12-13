@@ -4,13 +4,13 @@
             <element>number</element>
             <position>0</position>
             <sys_created_by>guyb</sys_created_by>
-            <sys_created_on>2025-12-12 22:15:22</sys_created_on>
-            <sys_id>9290f515c3b1321073dd3adc05013118</sys_id>
+            <sys_created_on>2025-12-13 15:31:50</sys_created_on>
+            <sys_id>7cddd9adc375b21073dd3adc0501317b</sys_id>
             <sys_mod_count>0</sys_mod_count>
             <sys_ui_formatter/>
             <sys_ui_section caption="NULL" display_value="" name="x_1796514_wealth_0_watchlist" sys_domain="global" view="Default view">d7dd655dc371321073dd3adc0501318c</sys_ui_section>
             <sys_updated_by>guyb</sys_updated_by>
-            <sys_updated_on>2025-12-12 22:15:22</sys_updated_on>
+            <sys_updated_on>2025-12-13 15:31:50</sys_updated_on>
             <sys_user/>
             <type/>
         </sys_ui_element>
@@ -18,41 +18,83 @@
             <element>thesis</element>
             <position>1</position>
             <sys_created_by>guyb</sys_created_by>
-            <sys_created_on>2025-12-12 22:15:22</sys_created_on>
-            <sys_id>1290f515c3b1321073dd3adc05013119</sys_id>
+            <sys_created_on>2025-12-13 15:31:50</sys_created_on>
+            <sys_id>34ddd9adc375b21073dd3adc0501317d</sys_id>
             <sys_mod_count>0</sys_mod_count>
             <sys_ui_formatter/>
             <sys_ui_section caption="NULL" display_value="" name="x_1796514_wealth_0_watchlist" sys_domain="global" view="Default view">d7dd655dc371321073dd3adc0501318c</sys_ui_section>
             <sys_updated_by>guyb</sys_updated_by>
-            <sys_updated_on>2025-12-12 22:15:22</sys_updated_on>
+            <sys_updated_on>2025-12-13 15:31:50</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>recommended_account</element>
+            <position>2</position>
+            <sys_created_by>guyb</sys_created_by>
+            <sys_created_on>2025-12-13 15:31:50</sys_created_on>
+            <sys_id>b0ddd9adc375b21073dd3adc0501317e</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="NULL" display_value="" name="x_1796514_wealth_0_watchlist" sys_domain="global" view="Default view">d7dd655dc371321073dd3adc0501318c</sys_ui_section>
+            <sys_updated_by>guyb</sys_updated_by>
+            <sys_updated_on>2025-12-13 15:31:50</sys_updated_on>
             <sys_user/>
             <type/>
         </sys_ui_element>
         <sys_ui_element action="INSERT_OR_UPDATE">
             <element>.split</element>
-            <position>2</position>
+            <position>3</position>
             <sys_created_by>guyb</sys_created_by>
-            <sys_created_on>2025-12-12 22:15:22</sys_created_on>
-            <sys_id>9e90f515c3b1321073dd3adc05013119</sys_id>
+            <sys_created_on>2025-12-13 15:31:50</sys_created_on>
+            <sys_id>30ddd9adc375b21073dd3adc0501317f</sys_id>
             <sys_mod_count>0</sys_mod_count>
             <sys_ui_formatter/>
             <sys_ui_section caption="NULL" display_value="" name="x_1796514_wealth_0_watchlist" sys_domain="global" view="Default view">d7dd655dc371321073dd3adc0501318c</sys_ui_section>
             <sys_updated_by>guyb</sys_updated_by>
-            <sys_updated_on>2025-12-12 22:15:22</sys_updated_on>
+            <sys_updated_on>2025-12-13 15:31:50</sys_updated_on>
             <sys_user/>
             <type>.split</type>
         </sys_ui_element>
         <sys_ui_element action="INSERT_OR_UPDATE">
             <element>ticker</element>
-            <position>3</position>
+            <position>4</position>
             <sys_created_by>guyb</sys_created_by>
-            <sys_created_on>2025-12-12 22:15:22</sys_created_on>
-            <sys_id>1e90f515c3b1321073dd3adc0501311a</sys_id>
+            <sys_created_on>2025-12-13 15:31:50</sys_created_on>
+            <sys_id>bcddd9adc375b21073dd3adc0501317f</sys_id>
             <sys_mod_count>0</sys_mod_count>
             <sys_ui_formatter/>
             <sys_ui_section caption="NULL" display_value="" name="x_1796514_wealth_0_watchlist" sys_domain="global" view="Default view">d7dd655dc371321073dd3adc0501318c</sys_ui_section>
             <sys_updated_by>guyb</sys_updated_by>
-            <sys_updated_on>2025-12-12 22:15:22</sys_updated_on>
+            <sys_updated_on>2025-12-13 15:31:50</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>dividend_yield</element>
+            <position>5</position>
+            <sys_created_by>guyb</sys_created_by>
+            <sys_created_on>2025-12-13 15:31:50</sys_created_on>
+            <sys_id>3cddd9adc375b21073dd3adc05013180</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="NULL" display_value="" name="x_1796514_wealth_0_watchlist" sys_domain="global" view="Default view">d7dd655dc371321073dd3adc0501318c</sys_ui_section>
+            <sys_updated_by>guyb</sys_updated_by>
+            <sys_updated_on>2025-12-13 15:31:50</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>volatility</element>
+            <position>6</position>
+            <sys_created_by>guyb</sys_created_by>
+            <sys_created_on>2025-12-13 15:31:50</sys_created_on>
+            <sys_id>b8ddd9adc375b21073dd3adc05013181</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="NULL" display_value="" name="x_1796514_wealth_0_watchlist" sys_domain="global" view="Default view">d7dd655dc371321073dd3adc0501318c</sys_ui_section>
+            <sys_updated_by>guyb</sys_updated_by>
+            <sys_updated_on>2025-12-13 15:31:50</sys_updated_on>
             <sys_user/>
             <type/>
         </sys_ui_element>
