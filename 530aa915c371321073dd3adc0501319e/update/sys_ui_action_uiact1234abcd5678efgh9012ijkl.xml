@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ui_action">
+    <sys_ui_action action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <client>true</client>
+        <comments>Test UI Action to verify app deployment</comments>
+        <condition/>
+        <form_button>false</form_button>
+        <form_context_menu>false</form_context_menu>
+        <form_link>true</form_link>
+        <form_style/>
+        <list_banner_button>false</list_banner_button>
+        <list_button>false</list_button>
+        <list_choice>false</list_choice>
+        <list_context_menu>false</list_context_menu>
+        <list_link>false</list_link>
+        <list_style/>
+        <name>Test Deployment</name>
+        <onclick>alert('WealthTracker App Successfully Deployed! 🎉\n\nThis UI Action confirms the app is working in your instance.');</onclick>
+        <order>100</order>
+        <script_client/>
+        <show_update>false</show_update>
+        <sys_class_name>sys_ui_action</sys_class_name>
+        <sys_created_by>guyb</sys_created_by>
+        <sys_created_on>2025-12-13 17:00:00</sys_created_on>
+        <sys_id>uiact1234abcd5678efgh9012ijkl</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Test Deployment</sys_name>
+        <sys_package display_value="Wealth_Tracker_Portfolio" source="x_1796514_wealth_0">530aa915c371321073dd3adc0501319e</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Wealth_Tracker_Portfolio">530aa915c371321073dd3adc0501319e</sys_scope>
+        <sys_update_name>sys_ui_action_uiact1234abcd5678efgh9012ijkl</sys_update_name>
+        <sys_updated_by>guyb</sys_updated_by>
+        <sys_updated_on>2025-12-13 17:00:00</sys_updated_on>
+        <table>x_1796514_wealth_0_watchlist</table>
+    </sys_ui_action>
+</record_update></content>
+<parameter name="filePath">/Users/dad/Library/CloudStorage/GoogleDrive-gpierre004@gmail.com/My Drive/Code/dev209256/530aa915c371321073dd3adc0501319e/update/sys_ui_action_test_deployment.xml
