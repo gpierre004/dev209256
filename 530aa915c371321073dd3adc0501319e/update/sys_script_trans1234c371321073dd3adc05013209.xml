@@ -53,6 +53,7 @@
             if (updResult) {
                 currentHoldId = updResult;
                 whm.populateTransactionsForPair(current.ticker, current.portfolio, currentHoldId);
+                gs.info('Process Transaction BR: populateTransactionsForPair executed for ' + current.ticker + '|' + current.portfolio + ' hold=' + currentHoldId);
             } else {
                 currentHoldId = whm.recalcHolding(current.ticker, current.portfolio);
                 whm.populateTransactionsForPair(current.ticker, current.portfolio, currentHoldId);
@@ -79,7 +80,15 @@
                 if (tgr.get(current.sys_id)) {
                     tgr.holding = currentHoldId;
                     tgr.update();
-                    gs.info('Process Transaction BR: updated transaction ' + current.sys_id + ' holding=' + currentHoldId);
+                    tgr.get(current.sys_id);
+                    gs.info('Process Transaction BR: updated transaction ' + current.sys_id + ' holding=' + tgr.getValue('holding'));
+                    // Ensure the current record also reflects the change in the same BR
+                    try {
+                        current.holding = tgr.getValue('holding');
+                        current.update();
+                    } catch (e) {
+                        gs.info('Process Transaction BR: unable to set current.holding due to ' + e);
+                    }
                 }
             }
         } else {

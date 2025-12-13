@@ -20,9 +20,11 @@ WealthHoldingManager.prototype = {
     recalcHolding: function(ticker, portfolio) {
         if (!ticker || !portfolio) return null;
         // Normalize ticker string
-        ticker = ('' + ticker).trim().toUpperCase();
+            var tickerUpper = ('' + ticker).trim().toUpperCase();
+            var tickerLower = tickerUpper.toLowerCase();
         var trans2 = new GlideRecord('x_1796514_wealth_0_wealth_transaction');
-        trans2.addQuery('ticker', ticker);
+            var tq = trans2.addQuery('ticker', tickerUpper);
+            tq.addOrCondition('ticker', tickerLower);
         trans2.addQuery('portfolio', portfolio);
         trans2.query();
 
@@ -48,7 +50,8 @@ WealthHoldingManager.prototype = {
         var cbase = (tBuyQty > 0) ? (tBuyCost / tBuyQty) : 0.0;
 
         var hold = new GlideRecord('x_1796514_wealth_0_wealth_track_holding');
-        hold.addQuery('ticker', ticker);
+            var hq = hold.addQuery('ticker', tickerUpper);
+            hq.addOrCondition('ticker', tickerLower);
         hold.addQuery('portfolio', portfolio);
         hold.query();
         if (hold.next()) {
@@ -81,9 +84,11 @@ WealthHoldingManager.prototype = {
 
     getHoldingRecord: function(ticker, portfolio) {
         if (!ticker || !portfolio) return null;
-        ticker = ('' + ticker).trim().toUpperCase();
+        var tickerUpper = ('' + ticker).trim().toUpperCase();
+        var tickerLower = tickerUpper.toLowerCase();
         var hold = new GlideRecord('x_1796514_wealth_0_wealth_track_holding');
-        hold.addQuery('ticker', ticker);
+        var hq = hold.addQuery('ticker', tickerUpper);
+        hq.addOrCondition('ticker', tickerLower);
         hold.addQuery('portfolio', portfolio);
         hold.query();
         if (hold.next()) return hold;
@@ -107,6 +112,7 @@ WealthHoldingManager.prototype = {
             holdGR.cost_basis = newCost;
             if (price) holdGR.purchase_price = price;
             holdGR.update();
+            gs.info('WealthHoldingManager.applyIncrementalUpdate: updated hold ' + holdGR.getUniqueValue() + ' qty=' + newQty + ' cost=' + newCost);
             return holdGR.getUniqueValue();
         } else if (ttype == 'sell') {
             var existingQty = this.toNumber(holdGR.quantity);
@@ -115,10 +121,12 @@ WealthHoldingManager.prototype = {
             if (newQty == 0) {
                 // remove holding
                 holdGR.deleteRecord();
+                gs.info('WealthHoldingManager.applyIncrementalUpdate: deleted hold ' + holdGR.getUniqueValue());
                 return null;
             }
             holdGR.quantity = newQty;
             holdGR.update();
+            gs.info('WealthHoldingManager.applyIncrementalUpdate: updated hold ' + holdGR.getUniqueValue() + ' qty=' + newQty);
             return holdGR.getUniqueValue();
         }
         return null;
@@ -264,23 +272,34 @@ WealthHoldingManager.prototype = {
             if (prevType == 'buy') {
                 // Only safe if there are no sells in the history
                 if (this.hasSells(ticker, portfolio)) return null;
-                return this.reverseBuyWhenNoSells(holdGR, prevTrans);
+                var r = this.reverseBuyWhenNoSells(holdGR, prevTrans);
+                gs.info('WealthHoldingManager.applyDelete: reversed buy for hold ' + r + ' prevTrans=' + prevTrans.getUniqueValue());
+                return r;
             } else if (prevType == 'sell') {
-                return this.reverseSell(holdGR, prevTrans);
+                var s = this.reverseSell(holdGR, prevTrans);
+                gs.info('WealthHoldingManager.applyDelete: reversed sell for hold ' + s + ' prevTrans=' + prevTrans.getUniqueValue());
+                return s;
             }
             return null;
         },
 
     populateTransactionsForPair: function(ticker, portfolio, holdSysId) {
-        ticker = ('' + ticker).trim().toUpperCase();
+        var tickerUpper = ('' + ticker).trim().toUpperCase();
+        var tickerLower = tickerUpper.toLowerCase();
         var tgr = new GlideRecord('x_1796514_wealth_0_wealth_transaction');
-        tgr.addQuery('ticker', ticker);
+        var tq = tgr.addQuery('ticker', tickerUpper);
+        tq.addOrCondition('ticker', tickerLower);
         tgr.addQuery('portfolio', portfolio);
         tgr.query();
+        var count = 0;
         while (tgr.next()) {
             if (holdSysId) tgr.holding = holdSysId; else tgr.holding = '';
             tgr.update();
+            var hid = tgr.getValue('holding');
+            gs.info('WealthHoldingManager.populateTransactionsForPair: set holding=' + hid + ' on transaction ' + tgr.getUniqueValue());
+            count++;
         }
+        gs.info('WealthHoldingManager.populateTransactionsForPair: updated ' + count + ' transactions for ' + ticker + '|' + portfolio + ' hold=' + holdSysId);
     },
 
     recalcAllAndPopulate: function() {
