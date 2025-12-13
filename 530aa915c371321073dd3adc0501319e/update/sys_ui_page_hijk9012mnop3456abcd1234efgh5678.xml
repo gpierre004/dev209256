@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ui_page">
     <sys_ui_page action="INSERT_OR_UPDATE">
         <category>general</category>
-        <client_script><![CDATA[]]></client_script>
+        <client_script/>
         <description>Dashboard for Wealth Tracker showing portfolio allocations and watchlist recommendations</description>
         <direct>true</direct>
-        <endpoint/>
+        <endpoint>x_1796514_wealth_0_wealth_dashboard.do</endpoint>
         <html><![CDATA[<?xml version="1.0" encoding="utf-8" ?>
 <j:jelly trim="false" xmlns:j="jelly:core" xmlns:g="glide" xmlns:j2="null" xmlns:g2="null">
     <g:evaluate var="jvar_portfolios">
@@ -123,11 +123,10 @@
     </div>
 </j:jelly>]]></html>
         <name>wealth_dashboard</name>
-        <processing_script><![CDATA[]]></processing_script>
+        <processing_script/>
         <sys_class_name>sys_ui_page</sys_class_name>
         <sys_created_by>guyb</sys_created_by>
         <sys_created_on>2025-12-13 13:00:00</sys_created_on>
-        <sys_customer_update>false</sys_customer_update>
         <sys_id>hijk9012mnop3456abcd1234efgh5678</sys_id>
         <sys_mod_count>1</sys_mod_count>
         <sys_name>wealth_dashboard</sys_name>
