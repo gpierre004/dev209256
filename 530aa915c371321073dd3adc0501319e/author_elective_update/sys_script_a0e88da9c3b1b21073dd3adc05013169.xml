@@ -74,7 +74,7 @@
         <reverted_from/>
         <source>25f86c6dc3f9721073dd3adc05013186</source>
         <source_table>sys_update_set</source_table>
-        <state>current</state>
+        <state>previous</state>
         <sys_created_by>guyb</sys_created_by>
         <sys_created_on>2025-12-13 14:01:56</sys_created_on>
         <sys_id>3b39c9e9c3b1b21073dd3adc0501316b</sys_id>
